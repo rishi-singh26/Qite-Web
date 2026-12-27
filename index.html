@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qite – Confirm before Cmd+Q quits an app</title>
+<meta name="description" content="Qite is a small macOS menu-bar app that asks for confirmation before Cmd+Q quits the apps you choose.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f5f7; --line: #d2d2d7; --accent: #0071e3; --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #1c1c1e; --line: #3a3a3c; --accent: #2997ff; --accent-fg: #000000; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
+  header { text-align: center; }
+  header img { width: 128px; height: 128px; }
+  h1 { font-size: 48px; line-height: 1.1; margin: 16px 0 8px; letter-spacing: -0.02em; }
+  .tagline { font-size: 21px; color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
+  .button { display: inline-block; background: var(--accent); color: var(--accent-fg); text-decoration: none;
+            padding: 12px 28px; border-radius: 980px; font-weight: 600; }
+  .button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 26px; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Qite app icon" width="128" height="128">
+    <h1>Qite</h1>
+    <p class="tagline">Stop losing work to a stray Cmd+Q. Qite asks before it quits the apps you choose.</p>
+    <a class="button" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Download for macOS</a>
+    <p class="note">Requires macOS 14 or later. Updates arrive automatically.</p>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>Pick your apps</h3><p>Choose which apps should confirm before quitting from a searchable list of everything installed.</p></div>
+      <div class="card"><h3>Confirm with one click</h3><p>Press Cmd+Q in a protected app and Qite asks first. Cancel and you are right back where you were.</p></div>
+      <div class="card"><h3>Lives in the menu bar</h3><p>No Dock icon while you work. Pause protection any time from the menu.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="setup">
+    <h2 id="setup">Setup</h2>
+    <ul>
+      <li>Open Qite and follow the short Welcome screen.</li>
+      <li>Grant <strong>Accessibility</strong> access when asked. macOS requires it for any app that watches for a keyboard shortcut.</li>
+      <li>Optionally turn on <strong>Launch at Login</strong> so protection is always active.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>Qite looks only for the Cmd+Q shortcut. It never records, stores or sends what you type, and your list of protected apps stays on your Mac. The only network request Qite makes is checking this site for a newer version.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/rishi-singh26/Qite-Web">Releases and issues on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
