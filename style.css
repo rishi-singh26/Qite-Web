@@ -273,7 +273,7 @@ footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
 
 /* Privacy, Terms, 404 */
 .doc{display:grid;grid-template-columns:220px minmax(0,680px);justify-content:center;gap:72px;padding-block:clamp(44px,6vw,84px) 96px}
-.doc aside nav{position:sticky;top:88px;display:grid;font-size:15px}.doc aside a{padding:6px 0;color:var(--ink2)}
+.doc aside nav{position:sticky;top:88px;display:grid;font-size:15px;max-height:calc(100vh - 108px);overflow-y:auto;align-content:start}.doc aside a{padding:6px 0;color:var(--ink2)}
 .doc h1{font-size:clamp(36px,4.8vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.036em}
 .doc .note{margin-top:12px}
 .brief{margin:34px 0 10px;border-radius:var(--r);background:var(--bg2);padding:6px 24px}
