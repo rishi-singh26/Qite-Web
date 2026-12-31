@@ -60,6 +60,8 @@
     for (const el of moving) {
       const r = el.getBoundingClientRect(), end = +el.dataset.p;
       el.style.setProperty('--p', Math.max(0, Math.min(1, (vh - r.top) / (vh * end))).toFixed(3));
+      // The privacy band also opens at the bottom, once its bottom edge comes into view
+      if (el.matches('.dark')) el.style.setProperty('--e', Math.max(0, Math.min(1, (vh * 1.08 - r.bottom) / (vh * .36))).toFixed(3));
     }
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
