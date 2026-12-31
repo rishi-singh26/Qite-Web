@@ -4,10 +4,21 @@ The website for [Qite](https://qite.rishisingh.in), a macOS menu-bar app that as
 
 ## Files
 
-- `index.html`, `icon.png`: the page, including the privacy section at `#privacy`
+The website is plain HTML, CSS and JavaScript, with no build step. The HTML files are the source. The header and footer are repeated in all four pages, so change them in all four.
+
+- `index.html`: the home page
+- `privacy.html`, `terms.html`: the Privacy Policy and Terms of Service, also reached at `/privacy` and `/terms`. The app links to both, so keep their names
+- `404.html`: the "Page not found" page. Its paths start with `/` on purpose, because it can be shown at any depth
+- `style.css`: the stylesheet for all pages
+- `site.js`: everything interactive on the home page
+- `fonts/`: Inter, self-hosted. Keep its license file with it
+- `img/`: pictures and wallpapers
+- `icon.png`: the original app icon. The website itself uses `img/icon.png`
 - `appcast.xml`: the Sparkle update feed
 - `CNAME`: the custom domain for GitHub Pages
 - `.nojekyll`: serves the files as they are
+
+To preview the site, run `python3 -m http.server 8000` in this folder and open <http://localhost:8000>. This server does not handle `/privacy`, `/terms` or the 404 page the way GitHub Pages does.
 
 ## Hosting
 

@@ -3,76 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qite – Confirm before Cmd+Q quits an app</title>
-<meta name="description" content="Qite is a small macOS menu-bar app that asks for confirmation before Cmd+Q quits the apps you choose.">
-<link rel="icon" href="icon.png">
-<style>
-  :root {
-    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f5f7; --line: #d2d2d7; --accent: #0071e3; --accent-fg: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #1c1c1e; --line: #3a3a3c; --accent: #2997ff; --accent-fg: #000000; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
-  header { text-align: center; }
-  header img { width: 128px; height: 128px; }
-  h1 { font-size: 48px; line-height: 1.1; margin: 16px 0 8px; letter-spacing: -0.02em; }
-  .tagline { font-size: 21px; color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
-  .button { display: inline-block; background: var(--accent); color: var(--accent-fg); text-decoration: none;
-            padding: 12px 28px; border-radius: 980px; font-weight: 600; }
-  .button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
-  section { margin-top: 56px; }
-  h2 { font-size: 26px; margin: 0 0 12px; letter-spacing: -0.01em; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  ul { padding-left: 20px; margin: 8px 0; }
-  li { margin: 6px 0; }
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
-  a { color: var(--accent); }
-</style>
+<title>Qite: Prevent accidental quits on your Mac</title>
+<meta name="description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
+<link rel="canonical" href="https://qite.rishisingh.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qite">
+<meta property="og:title" content="Qite: Prevent accidental quits on your Mac">
+<meta property="og:description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
+<meta property="og:url" content="https://qite.rishisingh.in/">
+<meta property="og:image" content="https://qite.rishisingh.in/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.png" alt="Qite app icon" width="128" height="128">
-    <h1>Qite</h1>
-    <p class="tagline">Stop losing work to a stray Cmd+Q. Qite asks before it quits the apps you choose.</p>
-    <a class="button" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Download for macOS</a>
-    <p class="note">Requires macOS 14 or later. Updates arrive automatically.</p>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img class="icon" src="img/icon-blue.webp" alt="" width="28" height="28">Qite</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <div class="end-nav"><a class="btn small" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5" aria-label="Buy Qite">Buy</a>
+  <details class="more"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></details></div>
+</div></header>
 
-  <section aria-labelledby="how">
-    <h2 id="how">How it works</h2>
-    <div class="grid">
-      <div class="card"><h3>Pick your apps</h3><p>Choose which apps should confirm before quitting from a searchable list of everything installed.</p></div>
-      <div class="card"><h3>Confirm with one click</h3><p>Press Cmd+Q in a protected app and Qite asks first. Cancel and you are right back where you were.</p></div>
-      <div class="card"><h3>Lives in the menu bar</h3><p>No Dock icon while you work. Pause protection any time from the menu.</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="qite" viewBox="0 0 338 469" fill="none" stroke="currentColor" stroke-width="65" stroke-linecap="round"><path d="M146 32.5C83 32.5 32.5 82.596 32.5 149.676C32.5 216.756 32.5 245.844 32.5 308.044C32.5 370.244 98.4445 410.256 172.944 410.256C247.444 410.256 295.945 375.092 296.444 308.044C296.944 240.996 295.945 183.612 295.945 149.676C295.945 115.74 275.5 96.332 233 96.332C190.5 96.332 164 113.704 164 149.676C164 185.648 164 258.421 164 308.044C164 357.668 200.5 383.98 200.5 383.98C200.5 383.98 241 421.148 305.5 436.5"/></symbol></svg>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <img class="icon" src="img/icon-blue.webp" alt="" width="88" height="88">
+    <h1>Quit on purpose.</h1>
+    <p class="lede">Qite asks for confirmation before ⌘Q quits an app, so pressing it by mistake doesn’t close your windows.</p>
+    <div class="acts"><a class="btn" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Try for Free</a><a class="btn sub" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5">Buy for $9.99</a></div>
+    <p class="note">Free for one app. $9.99 once for unlimited apps.<br>Requires macOS 14 or later. Tested on Apple silicon.</p>
+  </div>
+  <div class="demo" data-state="ask" data-p=".75">
+    <div class="dev"><div class="scr stage">
+    <div class="wall w-mix" aria-hidden="true"><i></i></div>
+    <div class="menubar" aria-hidden="true"><b>TextEdit</b><span>File</span><span>Edit</span><span>View</span>
+      <svg class="glyph"><use href="#qite"/></svg></div>
+    <div class="win"><header><i></i><i></i><i></i><b>Meeting notes</b></header><h4>Website review</h4><p>The team agreed on the new page structure. Final copy is due on Thursday, and the release is planned for the following week.</p><p>Next steps: confirm the pricing page, update the screenshots and send the draft for review.</p></div>
+    <div class="alert" role="group" aria-label="Example of the Qite alert"><img class="icon" src="img/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><button type="button" class="no">Cancel</button><button type="button" class="yes">Quit</button></div></div>
+      <div class="try"><button type="button" class="key" aria-label="Command key: try the shortcut">⌘</button><button type="button" class="key" aria-label="Q key: try the shortcut">Q</button><span class="say" aria-live="polite">Qite asks for confirmation.</span></div>
+    </div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" alt="" width="2348" height="1405"></div>
+    <p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="idle"><span class="mouse">Click</span><span class="touch">Tap</span> the <kbd>⌘</kbd> or <kbd>Q</kbd> key above</span><span class="asked"><span class="mouse">Click</span><span class="touch">Tap</span> Cancel or Quit above</span></span></p>
+  </div>
+</section>
+
+<section class="story flat" data-step="2" aria-label="Why Qite helps">
+  <div class="back" aria-hidden="true"><div class="hue"><i></i><i></i><i></i></div></div>
+  <div class="pin">
+    <div>
+      <ol class="lines">
+        <li><h2>⌘W closes a window.</h2><p>The app stays open, along with its other windows.</p></li>
+        <li><h2>⌘Q quits the app.</h2><p>Q is next to W on the keyboard, so it’s easy to press by mistake. When you do, every window in the app closes.</p></li>
+        <li><h2>Qite asks before quitting.</h2><p>Choose Cancel, and your windows stay as they are.</p></li>
+      </ol>
+      <div class="keys" aria-hidden="true"><span class="key q">Q</span><span class="key w">W</span><span class="key off">E</span><span class="key cmd">⌘</span></div>
     </div>
-  </section>
+    <div class="desk" aria-hidden="true">
+      <div class="win"><header><i></i><i></i><i></i><b>Release plan</b></header><h4>Release plan</h4></div>
+      <div class="win"><header><i></i><i></i><i></i><b>Draft copy</b></header><h4>Draft copy</h4><p>Qite is a menu bar app for Mac. It asks for confirmation before a protected app quits.</p></div>
+      <div class="win"><header><i></i><i></i><i></i><b>Meeting notes</b></header><h4>Website review</h4><p>The team agreed on the new page structure. Final copy is due on Thursday.</p></div>
+      <div class="alert"><img class="icon" src="img/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div>
+    </div>
+  </div>
+</section>
 
-  <section aria-labelledby="setup">
-    <h2 id="setup">Setup</h2>
-    <ul>
-      <li>Open Qite and follow the short Welcome screen.</li>
-      <li>Grant <strong>Accessibility</strong> access when asked. macOS requires it for any app that watches for a keyboard shortcut.</li>
-      <li>Optionally turn on <strong>Launch at Login</strong> so protection is always active.</li>
-    </ul>
-  </section>
+<section class="sec feat" id="features">
+  <div class="wrap center rv"><h2>Simple controls, right in your menu bar.</h2><p class="lede" style="margin-top:16px">Choose which apps to protect, and turn protection on or off from the menu bar at any time.</p></div>
+  <div class="rail" tabindex="0" role="region" aria-label="Features">
+    <figure class="slide" aria-label="1 of 5">
+      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-blue" aria-hidden="true"><i></i></div><img src="img/apps.webp" width="1500" height="1171" alt="The Protected Apps window, with chosen apps on the left and every other app on the right" loading="lazy"></div><i class="isle"></i></div></div>
+      <figcaption><b>Protect selected apps.</b> Add the apps that should ask before quitting. Other apps quit as usual.</figcaption>
+    </figure>
+    <figure class="slide" aria-label="2 of 5">
+      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-green" aria-hidden="true"><i></i></div><img src="img/all.webp" width="1500" height="1171" alt="The Protected Apps window with Protect All Apps turned on" loading="lazy"></div><i class="isle"></i></div></div>
+      <figcaption><b>Protect every app.</b> With a license, Protect All Apps covers everything at once and keeps your own list for later.</figcaption>
+    </figure>
+    <figure class="slide" aria-label="3 of 5">
+      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-pink" aria-hidden="true"><i></i></div><ul class="menu">
+        <li class="h">Quit Protection<button type="button" class="sw" id="sw-main" role="switch" aria-checked="true" aria-label="Quit Protection"></button></li>
+        <li class="s rule" aria-live="polite">Protecting 18 Apps</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Protect All Apps<button type="button" class="sw" id="sw-all" role="switch" aria-checked="false" aria-label="Protect All Apps"></button></li>
+        <li class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l1.5 1.5L8 6M4 16l1.5 1.5L8 15M12 7h8M12 17h8"/></svg>Manage Protected Apps…</li>
+        <li class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg>Settings…<span>⌘ ,</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M17 3v4h-4"/></svg>Check for Updates…</li>
+        <li class="rule">Quit Qite</li>
+      </ul></div><i class="isle"></i></div></div>
+      <figcaption><b>Menu bar controls.</b> Turn protection on or off without opening a window.</figcaption><p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="mouse">Click</span><span class="touch">Tap</span> the <i class="dot-sw"></i> switches above</span></p>
+    </figure>
+    <figure class="slide" aria-label="4 of 5">
+      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-amber" aria-hidden="true"><i></i></div><div class="alert"><img class="icon" src="img/icon-amber.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>Safari</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div><div class="pick" role="group" aria-label="Alert icon"><button type="button" data-c="blue" aria-pressed="false" aria-label="Blue"><img class="icon" src="img/icon-blue.webp" alt="" width="52" height="52"></button><button type="button" data-c="red" aria-pressed="false" aria-label="Red"><img class="icon" src="img/icon-red.webp" alt="" width="52" height="52"></button><button type="button" data-c="amber" aria-pressed="true" aria-label="Amber"><img class="icon" src="img/icon-amber.webp" alt="" width="52" height="52"></button><button type="button" data-c="green" aria-pressed="false" aria-label="Green"><img class="icon" src="img/icon-green.webp" alt="" width="52" height="52"></button></div></div><i class="isle"></i></div></div>
+      <figcaption><b>A customizable alert.</b> Choose the icon color, and whether Return quits or cancels.</figcaption><p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="mouse">Click</span><span class="touch">Tap</span> an icon above to change the alert</span></p>
+    </figure>
+    <figure class="slide" aria-label="5 of 5">
+      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-red" aria-hidden="true"><i></i></div><img src="img/general.webp" width="1480" height="1184" alt="The General settings, with Launch Qite at login and automatic update checks turned on" loading="lazy"></div><i class="isle"></i></div></div>
+      <figcaption><b>Automatic startup.</b> Open Qite when you log in, and get notified when an update is available.</figcaption>
+    </figure>
+  </div>
+  <div class="ctl"><div class="dots"><button type="button" aria-label="Protect selected apps."></button><button type="button" aria-label="Protect every app."></button><button type="button" aria-label="Menu bar controls."></button><button type="button" aria-label="A customizable alert."></button><button type="button" aria-label="Automatic startup."></button></div>
+    <div class="arrows"><button type="button" aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</section>
 
-  <section aria-labelledby="privacy">
-    <h2 id="privacy">Privacy</h2>
-    <p>Qite looks only for the Cmd+Q shortcut. It never records, stores or sends what you type, and your list of protected apps stays on your Mac. The only network request Qite makes is checking this site for a newer version.</p>
-  </section>
+<section class="sec gray" id="setup">
+  <div class="wrap">
+    <h2 class="center rv">Set up in three steps.</h2>
+    <ol class="steps" data-p=".62">
+      <li style="--c:var(--blue)"><b>1</b><h3>Allow access</h3><p>Turn on Qite in System Settings so it can detect ⌘Q. The welcome guide shows you where.</p></li>
+      <li style="--c:var(--red)"><b>2</b><h3>Choose what to protect</h3><p>Select one app for free. With a license, select as many as you need.</p></li>
+      <li style="--c:var(--amber)"><b>3</b><h3>Press ⌘Q</h3><p>Qite shows an alert before a protected app quits. Choose Quit or Cancel.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <footer>
-    <a href="https://github.com/rishi-singh26/Qite-Web">Releases and issues on GitHub</a>
-  </footer>
+<section class="sec" id="privacy">
+  <div class="dark" data-p="1"><div class="wrap rv">
+    <h2>Qite only detects ⌘Q. <span>It doesn’t record what you type.</span></h2>
+    <ul><li>No account, analytics or tracking</li><li>Your list of apps and your settings stay on your Mac</li></ul>
+    <a href="privacy.html">Read the privacy policy</a>
+    <div class="kb" aria-hidden="true"><div><kbd class="lit">Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd></div><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div><div><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd></div><div><kbd>fn</kbd><kbd>⌃</kbd><kbd>⌥</kbd><kbd class="lit">⌘</kbd><kbd class="sp"></kbd><kbd class="lit">⌘</kbd><kbd>⌥</kbd></div></div>
+  </div></div>
+</section>
+
+<section class="sec" id="pricing" style="padding-top:0">
+  <div class="wrap center">
+    <h2 class="rv">One license for three Macs.</h2>
+    <p class="lede rv" style="margin-top:16px">A one-time purchase that you can move to a new Mac at any time.</p>
+    <div class="macs" data-p=".6">
+      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-red" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-red.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>On the go</p></div>
+      <div class="mac big"><div class="dev"><div class="scr"><div class="wall w-blue" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-blue.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 38vw, 420px" alt="" width="2348" height="1405" loading="lazy"></div><p>At work</p></div>
+      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-amber" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-amber.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>At home</p></div>
+    </div>
+    <div class="plans">
+      <div class="plan rv"><h3>Free</h3><p class="price">$0</p><p class="note">No time limit. No account needed.</p>
+        <ul><li>One protected app</li><li>All alert options</li><li>All future updates</li></ul><a class="btn" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Try for Free</a></div>
+      <div class="plan pro rv" style="--d:.1s"><h3>Licensed</h3><p class="price">$9.99</p><p class="note">One-time payment, plus tax in some countries.</p>
+        <ul><li>Unlimited protected apps</li><li>Protect All Apps</li><li>Use on up to three Macs</li><li>All future updates</li><li>14-day refund, no questions asked</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5">Buy for $9.99</a></div>
+    </div>
+    <p class="after">The free and licensed versions are the same app. To upgrade, enter your license key in Settings → License.</p>
+  </div>
+</section>
+
+<section class="sec gray" id="faq">
+  <div class="wrap"><h2 class="center rv">Frequently asked questions</h2>
+    <div class="faq">
+    <details><summary>Why does Qite need access in System Settings?</summary><p>macOS requires permission before an app can detect a shortcut that you press in another app. Qite uses it only to detect ⌘Q. The setting is called Accessibility on macOS 26 and earlier, Device Control and Data Access on macOS 27.0 to 27.2, and System &amp; App Protection Override from macOS 27.3.</p></details>
+    <details><summary>How do I quit a protected app?</summary><p>Press ⌘Q, then choose Quit in the alert. You can also quit from the app’s menu or the Dock, and Qite won’t ask for confirmation.</p></details>
+    <details><summary>What’s the difference between the free and licensed versions?</summary><p>The free version protects one app, with no time limit. A license removes that limit and unlocks Protect All Apps. Both are the same download.</p></details>
+    <details><summary>Where do I find my license key?</summary><p>Your key appears on the confirmation page after you pay. Enter it in Qite under Settings → License. To find it again, open <a href="https://polar.sh/rishisingh/portal">Manage License</a> and sign in with the email you bought with.</p></details>
+    <details><summary>How do I move my license to a new Mac?</summary><p>Deactivate the old Mac in Settings → License, then activate the new one. If you no longer have the old Mac, remove it in Manage License.</p></details>
+    <details><summary>Which Macs does it work on?</summary><p>Qite requires macOS 14 or later. It has been tested on Macs with Apple silicon. You can use the free version to check that it works on your Mac before you buy.</p></details>
+    <details><summary>Can I buy Qite for work?</summary><p>Yes. Each license covers one person on up to three Macs.</p></details>
+    <details><summary>What is the refund policy?</summary><p>You can get a full refund within 14 days of purchase, no questions asked. Email <a href="mailto:qite@rishisingh.in">qite@rishisingh.in</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wall w-mix" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <img class="icon" src="img/icon-blue.webp" alt="" width="84" height="84">
+    <h2>Prevent accidental quits.</h2>
+    <p>Try Qite for free with one app.</p>
+    <div class="acts"><a class="btn" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Try for Free</a><a class="btn sub" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5">Buy for $9.99</a></div>
+  </div>
+</section>
 </main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img class="icon" src="img/icon-blue.webp" alt="" width="28" height="28">Qite</a>
+  <nav aria-label="Footer"><a href="https://github.com/rishi-singh26/Qite-Web">Releases &amp; Issues</a><a href="https://letterbird.co/qite">Help &amp; Feedback</a><a href="mailto:qite@rishisingh.in">qite@rishisingh.in</a><a href="https://polar.sh/rishisingh/portal">Manage License</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <p>Copyright © 2026 Rishi Singh. All rights reserved. Mac and macOS are trademarks of Apple Inc.</p>
+</div><div class="mark" aria-hidden="true"><b data-t="Qite">Qite</b></div></footer>
+<script src="site.js"></script>
 </body>
 </html>
