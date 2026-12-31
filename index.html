@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Qite: Prevent accidental quits on your Mac</title>
 <meta name="description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
 <link rel="canonical" href="https://qite.rishisingh.in/">
@@ -12,12 +14,54 @@
 <meta property="og:description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
 <meta property="og:url" content="https://qite.rishisingh.in/">
 <meta property="og:image" content="https://qite.rishisingh.in/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Qite icon and alert beside the words Prevent accidental quits.">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qite: Prevent accidental quits on your Mac">
+<meta name="twitter:description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
+<meta name="twitter:image" content="https://qite.rishisingh.in/img/share.png">
+<meta name="twitter:image:alt" content="The Qite icon and alert beside the words Prevent accidental quits.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/macbook-small.webp" imagesrcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" imagesizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" fetchpriority="high">
+<link rel="preload" as="image" href="img/wall/mix.webp">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Qite",
+ "url": "https://qite.rishisingh.in/",
+ "description": "Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "macOS 14 or later",
+ "image": "https://qite.rishisingh.in/img/icon.png",
+ "downloadUrl": "https://github.com/rishi-singh26/Qite-Web/releases/latest",
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Free",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  {
+   "@type": "Offer",
+   "name": "Licensed",
+   "price": "9.99",
+   "priceCurrency": "USD"
+  }
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Rishi Singh",
+  "url": "https://rishisingh.in/"
+ }
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
