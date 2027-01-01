@@ -1,10 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
     <channel>
         <title>Qite</title>
         <link>https://qite.rishisingh.in/appcast.xml</link>
         <description>Qite release feed</description>
         <language>en</language>
-        <!-- No releases yet. Generate items with Sparkle's `generate_appcast`; see README.md → Publishing a release. -->
+        <!-- Generate items with Sparkle's `generate_appcast`; see README.md → Publishing a release. -->
+        <item>
+            <title>2027.1</title>
+            <pubDate>Fri, 01 Jan 2027 15:15:23 +0000</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>2027.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>Welcome to Qite</h3>
+<p>Qite sits in your menu bar and asks before ⌘Q quits an app you care about.</p>
+<ul>
+  <li><strong>Protect your apps.</strong> When you press ⌘Q in a protected app, Qite asks you to confirm, including from the ⌘Tab switcher.</li>
+  <li><strong>Free for one app.</strong> A one-time license unlocks unlimited apps and Protect All Apps, on up to three of your Macs, with all future updates.</li>
+  <li><strong>Make the alert yours.</strong> Choose which button Return presses and the color of the alert icon, and preview the result.</li>
+  <li><strong>Control it from the menu bar.</strong> Pause protection, manage your apps or turn on Protect All Apps.</li>
+  <li><strong>Always ready.</strong> Qite can open when you log in and checks for updates.</li>
+</ul>
+<p>Requires macOS 14 or later, on Apple silicon or Intel. Qite needs your permission in System Settings to notice ⌘Q, and shows you how on first launch. Quitting from a menu or the Dock isn’t intercepted.</p>
+]]></description>
+            <enclosure url="https://github.com/rishi-singh26/Qite-Web/releases/download/v2027.1/Qite-2027.1.dmg" length="4303086" type="application/octet-stream" sparkle:edSignature="3M96i769RduhB7GzDubnPJilMV4JnlNy46ILB4bDXt7G1l3/kUrr3fguDUpalrSGhiHqWKIrVIOh+pyqfXWQBw=="/>
+        </item>
     </channel>
 </rss>
