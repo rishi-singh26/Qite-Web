@@ -1,9 +1,9 @@
 /* Qite website. One stylesheet for every page. */
-@font-face{font-family:"Inter Qite";src:url("fonts/inter-latin-opsz-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter Qite";src:url("../fonts/inter-latin-opsz-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("../fonts/open-runde-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("../fonts/open-runde-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("../fonts/open-runde-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("../fonts/open-runde-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
   --blue:#0a6cff;--blue-press:#0059e0;--red:#f5372c;--amber:#ffb52e;--green:#2c9a5e;
   --bg:#fff;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0060df;--band:#0b0b0e;--cap:#1c1c20;
@@ -59,12 +59,12 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 /* Wallpapers. The picture holds the waves, their light and their shade. The noise sits on top at its real size,
    so it stays crisp at any scale: dark specks that gather in the shade, and fine film grain. */
 .wall{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--c) var(--pic,none) center/cover}
-.w-mix{--c:#1c74fb;--pic:url(img/wall/mix.webp)}.w-blue{--c:#2b8fff;--pic:url(img/wall/blue.webp)}.w-green{--c:#52c78a;--pic:url(img/wall/green.webp)}
-.w-red{--c:#fb6152;--pic:url(img/wall/red.webp)}.w-amber{--c:#ffbf42;--pic:url(img/wall/amber.webp)}.w-pink{--c:#f77fb8;--pic:url(img/wall/pink.webp)}
+.w-mix{--c:#1c74fb;--pic:url(../img/wall/mix.webp)}.w-blue{--c:#2b8fff;--pic:url(../img/wall/blue.webp)}.w-green{--c:#52c78a;--pic:url(../img/wall/green.webp)}
+.w-red{--c:#fb6152;--pic:url(../img/wall/red.webp)}.w-amber{--c:#ffbf42;--pic:url(../img/wall/amber.webp)}.w-pink{--c:#f77fb8;--pic:url(../img/wall/pink.webp)}
 .wall::after,.wall i,.end::after,.hue i,.hue::after,.plan::after{content:"";position:absolute;inset:0;pointer-events:none}
-.wall i{background:url(img/wall/specks.png) 0 0/160px;-webkit-mask:url(img/wall/shade.webp) center/cover;mask:url(img/wall/shade.webp) center/cover;opacity:.34;mix-blend-mode:soft-light}
+.wall i{background:url(../img/wall/specks.png) 0 0/160px;-webkit-mask:url(../img/wall/shade.webp) center/cover;mask:url(../img/wall/shade.webp) center/cover;opacity:.34;mix-blend-mode:soft-light}
 /* The grain is a mostly transparent picture. Do not blend it (mix-blend-mode): blending makes the browser redraw these areas while scrolling */
-.wall::after,.end::after,.hue::after,.plan::after{background:url(img/wall/grain-soft.png) 0 0/160px}
+.wall::after,.end::after,.hue::after,.plan::after{background:url(../img/wall/grain-soft.png) 0 0/160px}
 
 /* Mac window, alert and keys */
 /* Window corners and hairline border are measured from a TextEdit window on macOS 26: 17pt radius, half-point line */
@@ -263,8 +263,8 @@ details p{padding:0 40px 22px 2px;color:var(--ink2)}
 
 /* End */
 .end{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding-block:clamp(88px,12vw,160px)}
-.end{background:radial-gradient(90% 70% at 12% 0,#6cc0ff,transparent 70%),radial-gradient(80% 60% at 82% 78%,#0a3fd8,transparent 75%),linear-gradient(168deg,#2f97ff,#1260f8 70%);padding-bottom:clamp(250px,30vw,380px)!important}.end .wall{z-index:-1;isolation:auto;top:auto;height:clamp(230px,28vw,350px);background:url(img/wall/waves.webp) center/max(100%,760px) 100%}
-.end .wall::after{content:none}.end .wall i{-webkit-mask:url(img/wall/waves-shade.webp) center/max(100%,760px) 100%;mask:url(img/wall/waves-shade.webp) center/max(100%,760px) 100%}
+.end{background:radial-gradient(90% 70% at 12% 0,#6cc0ff,transparent 70%),radial-gradient(80% 60% at 82% 78%,#0a3fd8,transparent 75%),linear-gradient(168deg,#2f97ff,#1260f8 70%);padding-bottom:clamp(250px,30vw,380px)!important}.end .wall{z-index:-1;isolation:auto;top:auto;height:clamp(230px,28vw,350px);background:url(../img/wall/waves.webp) center/max(100%,760px) 100%}
+.end .wall::after{content:none}.end .wall i{-webkit-mask:url(../img/wall/waves-shade.webp) center/max(100%,760px) 100%;mask:url(../img/wall/waves-shade.webp) center/max(100%,760px) 100%}
 /* In the closing section the grain runs across the whole band, behind the text */
 .end::after{z-index:-1}
 .end h2{font-size:clamp(36px,5.6vw,68px)}.end .icon{margin:0 auto 24px;width:76px;height:76px}.end p{margin-top:14px;font-size:clamp(18px,1.7vw,21px)}
@@ -277,7 +277,7 @@ footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
 .mark{--s:min(max(39vw,min(47vw,300px)),680px);height:calc(var(--s)*.74);margin-top:clamp(36px,5vw,72px);overflow:hidden;overflow:clip;text-align:center;user-select:none;-webkit-user-select:none;pointer-events:none}
 .mark b{position:relative;left:-.026em;isolation:isolate;display:inline-block;padding:0 .06em;font-size:var(--s);font-weight:700;line-height:1;letter-spacing:-.032em;margin-top:-.07em;white-space:nowrap}
 .mark b{color:transparent;-webkit-background-clip:text;background-clip:text}
-.mark b{will-change:transform,opacity;background-image:url(img/wall/grain-soft.png),radial-gradient(60% 70% at 14% 12%,#8fd2ff,transparent 75%),radial-gradient(55% 70% at 88% 80%,#0a3fd8,transparent 80%),linear-gradient(172deg,#55b1ff 12%,#1f7dff 48%,#0b4be6 86%);background-size:160px,auto,auto,auto}
+.mark b{will-change:transform,opacity;background-image:url(../img/wall/grain-soft.png),radial-gradient(60% 70% at 14% 12%,#8fd2ff,transparent 75%),radial-gradient(55% 70% at 88% 80%,#0a3fd8,transparent 80%),linear-gradient(172deg,#55b1ff 12%,#1f7dff 48%,#0b4be6 86%);background-size:160px,auto,auto,auto}
 /* It rises into place as the page reaches its end */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.mark{view-timeline:--mark block}.mark b{animation:rise linear both;animation-timeline:--mark;animation-range:entry 0% entry 100%}}}
 @keyframes rise{from{transform:translateY(16%);opacity:.55}}

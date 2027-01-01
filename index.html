@@ -13,7 +13,7 @@
 <meta property="og:title" content="Qite: Prevent accidental quits on your Mac">
 <meta property="og:description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
 <meta property="og:url" content="https://qite.rishisingh.in/">
-<meta property="og:image" content="https://qite.rishisingh.in/img/share.png">
+<meta property="og:image" content="https://qite.rishisingh.in/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Qite icon and alert beside the words Prevent accidental quits.">
@@ -21,15 +21,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Qite: Prevent accidental quits on your Mac">
 <meta name="twitter:description" content="Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.">
-<meta name="twitter:image" content="https://qite.rishisingh.in/img/share.png">
+<meta name="twitter:image" content="https://qite.rishisingh.in/assets/img/share.png">
 <meta name="twitter:image:alt" content="The Qite icon and alert beside the words Prevent accidental quits.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/macbook-small.webp" imagesrcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" imagesizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" fetchpriority="high">
-<link rel="preload" as="image" href="img/wall/mix.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/img/icons/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icons/icon.png">
+<link rel="preload" as="image" href="assets/img/mac/macbook-small.webp" imagesrcset="assets/img/mac/macbook-small.webp 1200w, assets/img/mac/macbook.webp 2348w" imagesizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/wall/mix.webp">
+<link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -39,7 +39,7 @@
  "description": "Qite is a Mac menu bar app that asks for confirmation before ⌘Q quits an app. Free for one app, or $9.99 once for unlimited apps on up to three Macs.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "macOS 14 or later",
- "image": "https://qite.rishisingh.in/img/icon.png",
+ "image": "https://qite.rishisingh.in/assets/img/icons/icon.png",
  "downloadUrl": "https://github.com/rishi-singh26/Qite-Web/releases/latest",
  "offers": [
   {
@@ -66,7 +66,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><img class="icon" src="img/icon-blue.webp" alt="" width="28" height="28">Qite</a>
+  <a class="brand" href="index.html"><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="28" height="28">Qite</a>
   <nav aria-label="Main"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <div class="end-nav"><a class="btn small" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5" aria-label="Buy Qite">Buy</a>
   <details class="more"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></details></div>
@@ -77,7 +77,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <img class="icon" src="img/icon-blue.webp" alt="" width="88" height="88">
+    <img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="88" height="88">
     <h1>Quit on purpose.</h1>
     <p class="lede">Qite asks for confirmation before ⌘Q quits an app, so pressing it by mistake doesn’t close your windows.</p>
     <div class="acts"><a class="btn" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Try for Free</a><a class="btn sub" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5">Buy for $9.99</a></div>
@@ -89,9 +89,9 @@
     <div class="menubar" aria-hidden="true"><b>TextEdit</b><span>File</span><span>Edit</span><span>View</span>
       <svg class="glyph"><use href="#qite"/></svg></div>
     <div class="win"><header><i></i><i></i><i></i><b>Meeting notes</b></header><h4>Website review</h4><p>The team agreed on the new page structure. Final copy is due on Thursday, and the release is planned for the following week.</p><p>Next steps: confirm the pricing page, update the screenshots and send the draft for review.</p></div>
-    <div class="alert" role="group" aria-label="Example of the Qite alert"><img class="icon" src="img/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><button type="button" class="no">Cancel</button><button type="button" class="yes">Quit</button></div></div>
+    <div class="alert" role="group" aria-label="Example of the Qite alert"><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><button type="button" class="no">Cancel</button><button type="button" class="yes">Quit</button></div></div>
       <div class="try"><button type="button" class="key" aria-label="Command key: try the shortcut">⌘</button><button type="button" class="key" aria-label="Q key: try the shortcut">Q</button><span class="say" aria-live="polite">Qite asks for confirmation.</span></div>
-    </div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" alt="" width="2348" height="1405"></div>
+    </div><img src="assets/img/mac/macbook-small.webp" srcset="assets/img/mac/macbook-small.webp 1200w, assets/img/mac/macbook.webp 2348w" sizes="(max-width:600px) 120vw, (max-width:1200px) 96vw, 1120px" alt="" width="2348" height="1405"></div>
     <p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="idle"><span class="mouse">Click</span><span class="touch">Tap</span> the <kbd>⌘</kbd> or <kbd>Q</kbd> key above</span><span class="asked"><span class="mouse">Click</span><span class="touch">Tap</span> Cancel or Quit above</span></span></p>
   </div>
 </section>
@@ -111,7 +111,7 @@
       <div class="win"><header><i></i><i></i><i></i><b>Release plan</b></header><h4>Release plan</h4></div>
       <div class="win"><header><i></i><i></i><i></i><b>Draft copy</b></header><h4>Draft copy</h4><p>Qite is a menu bar app for Mac. It asks for confirmation before a protected app quits.</p></div>
       <div class="win"><header><i></i><i></i><i></i><b>Meeting notes</b></header><h4>Website review</h4><p>The team agreed on the new page structure. Final copy is due on Thursday.</p></div>
-      <div class="alert"><img class="icon" src="img/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div>
+      <div class="alert"><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>TextEdit</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div>
       <i class="gone"></i><i class="gone"></i>
     </div>
   </div>
@@ -121,17 +121,17 @@
   <div class="wrap center rv"><h2>Simple controls, right in your menu bar.</h2><p class="lede" style="margin-top:16px">Choose which apps to protect, and turn protection on or off from the menu bar at any time.</p></div>
   <div class="rail" tabindex="0" role="region" aria-label="Features">
     <figure class="slide" aria-label="1 of 5">
-      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
-        <div class="glass"><div class="panel"><div class="wall w-blue" aria-hidden="true"><i></i></div><img src="img/apps.webp" width="1500" height="1171" alt="The Protected Apps window, with chosen apps on the left and every other app on the right" loading="lazy"></div><i class="isle"></i></div></div>
+      <div class="show"><img src="assets/img/mac/macbook-open-small.webp" srcset="assets/img/mac/macbook-open-small.webp 1200w, assets/img/mac/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-blue" aria-hidden="true"><i></i></div><img src="assets/img/screens/apps.webp" width="1500" height="1171" alt="The Protected Apps window, with chosen apps on the left and every other app on the right" loading="lazy"></div><i class="isle"></i></div></div>
       <figcaption><b>Protect selected apps.</b> Add the apps that should ask before quitting. Other apps quit as usual.</figcaption>
     </figure>
     <figure class="slide" aria-label="2 of 5">
-      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
-        <div class="glass"><div class="panel"><div class="wall w-green" aria-hidden="true"><i></i></div><img src="img/all.webp" width="1500" height="1171" alt="The Protected Apps window with Protect All Apps turned on" loading="lazy"></div><i class="isle"></i></div></div>
+      <div class="show"><img src="assets/img/mac/macbook-open-small.webp" srcset="assets/img/mac/macbook-open-small.webp 1200w, assets/img/mac/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-green" aria-hidden="true"><i></i></div><img src="assets/img/screens/all.webp" width="1500" height="1171" alt="The Protected Apps window with Protect All Apps turned on" loading="lazy"></div><i class="isle"></i></div></div>
       <figcaption><b>Protect every app.</b> With a license, Protect All Apps covers everything at once and keeps your own list for later.</figcaption>
     </figure>
     <figure class="slide" aria-label="3 of 5">
-      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+      <div class="show"><img src="assets/img/mac/macbook-open-small.webp" srcset="assets/img/mac/macbook-open-small.webp 1200w, assets/img/mac/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
         <div class="glass"><div class="panel"><div class="wall w-pink" aria-hidden="true"><i></i></div><ul class="menu">
         <li class="h">Quit Protection<button type="button" class="sw" id="sw-main" role="switch" aria-checked="true" aria-label="Quit Protection"></button></li>
         <li class="s rule" aria-live="polite">Protecting 18 Apps</li>
@@ -144,13 +144,13 @@
       <figcaption><b>Menu bar controls.</b> Turn protection on or off without opening a window.</figcaption><p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="mouse">Click</span><span class="touch">Tap</span> the <i class="dot-sw"></i> switches above</span></p>
     </figure>
     <figure class="slide" aria-label="4 of 5">
-      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
-        <div class="glass"><div class="panel"><div class="wall w-amber" aria-hidden="true"><i></i></div><div class="alert"><img class="icon" src="img/icon-amber.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>Safari</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div><div class="pick" role="group" aria-label="Alert icon"><button type="button" data-c="blue" aria-pressed="false" aria-label="Blue"><img class="icon" src="img/icon-blue.webp" alt="" width="52" height="52"></button><button type="button" data-c="red" aria-pressed="false" aria-label="Red"><img class="icon" src="img/icon-red.webp" alt="" width="52" height="52"></button><button type="button" data-c="amber" aria-pressed="true" aria-label="Amber"><img class="icon" src="img/icon-amber.webp" alt="" width="52" height="52"></button><button type="button" data-c="green" aria-pressed="false" aria-label="Green"><img class="icon" src="img/icon-green.webp" alt="" width="52" height="52"></button></div></div><i class="isle"></i></div></div>
+      <div class="show"><img src="assets/img/mac/macbook-open-small.webp" srcset="assets/img/mac/macbook-open-small.webp 1200w, assets/img/mac/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-amber" aria-hidden="true"><i></i></div><div class="alert"><img class="icon" src="assets/img/icons/icon-amber.webp" alt="" width="50" height="50"><strong class="t">Quit Application?</strong><p>Are you sure you want to quit <strong>Safari</strong>?</p><div><span>Cancel</span><span>Quit</span></div></div><div class="pick" role="group" aria-label="Alert icon"><button type="button" data-c="blue" aria-pressed="false" aria-label="Blue"><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="52" height="52"></button><button type="button" data-c="red" aria-pressed="false" aria-label="Red"><img class="icon" src="assets/img/icons/icon-red.webp" alt="" width="52" height="52"></button><button type="button" data-c="amber" aria-pressed="true" aria-label="Amber"><img class="icon" src="assets/img/icons/icon-amber.webp" alt="" width="52" height="52"></button><button type="button" data-c="green" aria-pressed="false" aria-label="Green"><img class="icon" src="assets/img/icons/icon-green.webp" alt="" width="52" height="52"></button></div></div><i class="isle"></i></div></div>
       <figcaption><b>A customizable alert.</b> Choose the icon color, and whether Return quits or cancels.</figcaption><p class="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3.2 1.9 17.3 12c.8.6.5 1.8-.5 1.9l-5.9.7-3.4 4.9c-.6.8-1.8.6-2.1-.4L1.6 3.1C1.3 2.1 2.4 1.3 3.2 1.9Z"/></svg><span><span class="mouse">Click</span><span class="touch">Tap</span> an icon above to change the alert</span></p>
     </figure>
     <figure class="slide" aria-label="5 of 5">
-      <div class="show"><img src="img/macbook-open-small.webp" srcset="img/macbook-open-small.webp 1200w, img/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
-        <div class="glass"><div class="panel"><div class="wall w-red" aria-hidden="true"><i></i></div><img src="img/general.webp" width="1480" height="1184" alt="The General settings, with Launch Qite at login and automatic update checks turned on" loading="lazy"></div><i class="isle"></i></div></div>
+      <div class="show"><img src="assets/img/mac/macbook-open-small.webp" srcset="assets/img/mac/macbook-open-small.webp 1200w, assets/img/mac/macbook-open.webp 2240w" sizes="(max-width:940px) 96vw, 900px" alt="" width="2240" height="1537" loading="lazy">
+        <div class="glass"><div class="panel"><div class="wall w-red" aria-hidden="true"><i></i></div><img src="assets/img/screens/general.webp" width="1480" height="1184" alt="The General settings, with Launch Qite at login and automatic update checks turned on" loading="lazy"></div><i class="isle"></i></div></div>
       <figcaption><b>Automatic startup.</b> Open Qite when you log in, and get notified when an update is available.</figcaption>
     </figure>
   </div>
@@ -183,9 +183,9 @@
     <h2 class="rv">One license for three Macs.</h2>
     <p class="lede rv" style="margin-top:16px;--d:.08s">A one-time purchase that you can move to a new Mac at any time.</p>
     <div class="macs">
-      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-red" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-red.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>On the go</p></div>
-      <div class="mac big"><div class="dev"><div class="scr"><div class="wall w-blue" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-blue.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 38vw, 420px" alt="" width="2348" height="1405" loading="lazy"></div><p>At work</p></div>
-      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-amber" aria-hidden="true"><i></i></div><img class="icon" src="img/icon-amber.webp" alt="" width="160" height="160"></div><img src="img/macbook-small.webp" srcset="img/macbook-small.webp 1200w, img/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>At home</p></div>
+      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-red" aria-hidden="true"><i></i></div><img class="icon" src="assets/img/icons/icon-red.webp" alt="" width="160" height="160"></div><img src="assets/img/mac/macbook-small.webp" srcset="assets/img/mac/macbook-small.webp 1200w, assets/img/mac/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>On the go</p></div>
+      <div class="mac big"><div class="dev"><div class="scr"><div class="wall w-blue" aria-hidden="true"><i></i></div><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="160" height="160"></div><img src="assets/img/mac/macbook-small.webp" srcset="assets/img/mac/macbook-small.webp 1200w, assets/img/mac/macbook.webp 2348w" sizes="(max-width:1100px) 38vw, 420px" alt="" width="2348" height="1405" loading="lazy"></div><p>At work</p></div>
+      <div class="mac"><div class="dev"><div class="scr"><div class="wall w-amber" aria-hidden="true"><i></i></div><img class="icon" src="assets/img/icons/icon-amber.webp" alt="" width="160" height="160"></div><img src="assets/img/mac/macbook-small.webp" srcset="assets/img/mac/macbook-small.webp 1200w, assets/img/mac/macbook.webp 2348w" sizes="(max-width:1100px) 32vw, 350px" alt="" width="2348" height="1405" loading="lazy"></div><p>At home</p></div>
     </div>
     <div class="plans">
       <div class="plan rv"><h3>Free</h3><p class="price">$0</p><p class="note">No time limit. No account needed.</p>
@@ -215,7 +215,7 @@
 <section class="end">
   <div class="wall w-mix" aria-hidden="true"><i></i></div>
   <div class="wrap">
-    <img class="icon" src="img/icon-blue.webp" alt="" width="84" height="84">
+    <img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="84" height="84">
     <h2>Prevent accidental quits.</h2>
     <p>Try Qite for free with one app.</p>
     <div class="acts"><a class="btn" href="https://github.com/rishi-singh26/Qite-Web/releases/latest">Try for Free</a><a class="btn sub" href="https://buy.polar.sh/polar_cl_1Qc5NMyrmDpWxtpUxjP4cl6OVVK234AYMbHhk0zPYZ5">Buy for $9.99</a></div>
@@ -223,10 +223,10 @@
 </section>
 </main>
 <footer><div class="wrap">
-  <a class="brand" href="index.html"><img class="icon" src="img/icon-blue.webp" alt="" width="28" height="28">Qite</a>
+  <a class="brand" href="index.html"><img class="icon" src="assets/img/icons/icon-blue.webp" alt="" width="28" height="28">Qite</a>
   <nav aria-label="Footer"><a href="https://github.com/rishi-singh26/Qite-Web">Releases &amp; Issues</a><a href="https://letterbird.co/qite">Help &amp; Feedback</a><a href="mailto:qite@rishisingh.in">qite@rishisingh.in</a><a href="https://polar.sh/rishisingh/portal">Manage License</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a></nav>
   <p>Copyright © 2026 Rishi Singh. All rights reserved. Mac and macOS are trademarks of Apple Inc.</p>
 </div><div class="mark" aria-hidden="true"><b>Qite</b></div></footer>
-<script src="site.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
