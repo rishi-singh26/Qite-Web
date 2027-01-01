@@ -1,5 +1,9 @@
 /* Qite website. One stylesheet for every page. */
 @font-face{font-family:"Inter Qite";src:url("fonts/inter-latin-opsz-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
   --blue:#0a6cff;--blue-press:#0059e0;--red:#f5372c;--amber:#ffb52e;--green:#2c9a5e;
   --bg:#fff;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0060df;--band:#0b0b0e;--cap:#1c1c20;
@@ -13,20 +17,20 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-/* The page uses the rounded system font: Safari finds it as ui-rounded, and other browsers only if "SF Pro Rounded" is installed.
-   Otherwise the page falls back to the regular system font, then Inter. Apple does not license the font for hosting, so never add it to fonts/.
-   The Mac mockups keep the regular system font, as macOS does. */
-:root{--sys:-apple-system,BlinkMacSystemFont,"Inter Qite","Helvetica Neue",Arial,sans-serif;--round:ui-rounded,"SF Pro Rounded",var(--sys)}
-.stage,.desk,.glass{font-family:var(--sys)}
+/* The page uses a rounded font. Safari has Apple's own, as ui-rounded. Other browsers cannot reach it, so they load Open Runde, a rounded Inter.
+   A browser that has ui-rounded does not download Open Runde. Apple does not license its font for hosting, so never add it to fonts/.
+   The Mac mockups keep the regular system font, as macOS does, with Inter where there is none. */
+:root{--sys:-apple-system,BlinkMacSystemFont,"Inter Qite","Helvetica Neue",Arial,sans-serif;--round:ui-rounded,"SF Pro Rounded","Open Runde",var(--sys)}
+.stage,.desk,.glass{font-family:var(--sys);letter-spacing:-.015em}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
-  font:17px/1.5 var(--round);letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+  font:17px/1.5 var(--round);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 img,svg{display:block;max-width:100%}img{height:auto}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
-h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.034em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.024em;text-wrap:balance}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:var(--pad)}
 .sec{padding-block:clamp(72px,9.5vw,128px)}
 .gray{background:var(--bg2)}
@@ -39,7 +43,7 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 /* Navigation */
 .nav{position:sticky;top:0;z-index:100;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(128,128,136,.2)}
 .nav .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.03em}.brand:hover{text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.018em}.brand:hover{text-decoration:none}
 .nav nav{display:flex;gap:30px;font-size:14px}.nav nav a{color:var(--ink);opacity:.8;padding-block:12px}.nav nav a:hover{opacity:1;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;transition:background .2s,transform .2s var(--ease)}
 .btn:hover{background:var(--blue-press);text-decoration:none}.btn:active{transform:scale(.97)}
@@ -91,7 +95,7 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 /* Hero */
 .hero{padding-top:clamp(36px,5vw,64px);text-align:center}
 .hero>.wrap>.icon{margin:0 auto 20px;width:80px;height:80px}
-.hero h1{font-size:clamp(44px,7.2vw,88px);line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.hero h1{font-size:clamp(44px,7.2vw,88px);line-height:1.02;font-weight:600;letter-spacing:-.03em}
 .hero .lede{max-width:31em;margin:20px auto 28px}
 .hero .note{margin-top:14px}
 .demo{width:min(1120px,100% - 32px,max(640px,(100svh - 130px)*1.67));margin:clamp(32px,4vw,52px) auto clamp(64px,8vw,104px)}
@@ -203,7 +207,7 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 .steps .line{background:linear-gradient(90deg,var(--blue),var(--red) 50%,var(--amber));transform-origin:0 0;will-change:transform}
 .steps li>b{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:4px solid var(--bg2);background:var(--c);color:#fff;font-size:17px;font-weight:600}
 .steps li:last-child>b{color:#1d1d1f}
-.steps h3{margin-top:20px;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.03em}
+.steps h3{margin-top:20px;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.018em}
 .steps p{margin-top:8px;color:var(--ink2)}
 
 /* Privacy keyboard. .band is the background. As the page scrolls, site.js scales it from a smaller panel to the full width and height.
@@ -240,7 +244,7 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 .plan::after{z-index:-1}.plan:not(.pro)::after{opacity:.75}
 .plan.pro{--lit:#5cb8ff;--low:#0a2fb0;--from:#1673fb;--to:#0d58ee;color:#fff}
 .plan h3{font-size:18px;font-weight:600}
-.plan .price{margin:6px 0 2px;font-size:clamp(44px,4.6vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+.plan .price{margin:6px 0 2px;font-size:clamp(44px,4.6vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.028em}
 .plan .note{color:color-mix(in srgb,var(--ink2) 78%,var(--ink))}.pro.plan .note{color:#e6f0ff}
 .plan ul{margin:20px 0 28px;display:grid;gap:11px}
 .plan li{position:relative;padding-left:30px}
@@ -251,7 +255,7 @@ h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spac
 /* Questions */
 .faq{max-width:820px;margin:clamp(36px,5vw,60px) auto 0}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 2px;font-size:18px;font-weight:600;letter-spacing:-.02em;cursor:pointer;list-style:none}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 2px;font-size:18px;font-weight:600;letter-spacing:-.012em;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
 details[open]:not(.shut) summary::after{transform:translateY(4px) rotate(225deg)}
@@ -271,7 +275,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{display:inline-fl
 footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
 /* The big name that ends every page: gradient and grain inside the letters, cut off by the bottom edge */
 .mark{--s:min(max(39vw,min(47vw,300px)),680px);height:calc(var(--s)*.74);margin-top:clamp(36px,5vw,72px);overflow:hidden;overflow:clip;text-align:center;user-select:none;-webkit-user-select:none;pointer-events:none}
-.mark b{position:relative;left:-.026em;isolation:isolate;display:inline-block;padding:0 .06em;font-size:var(--s);font-weight:700;line-height:1;letter-spacing:-.045em;margin-top:-.07em;white-space:nowrap}
+.mark b{position:relative;left:-.026em;isolation:isolate;display:inline-block;padding:0 .06em;font-size:var(--s);font-weight:700;line-height:1;letter-spacing:-.032em;margin-top:-.07em;white-space:nowrap}
 .mark b{color:transparent;-webkit-background-clip:text;background-clip:text}
 .mark b{will-change:transform,opacity;background-image:url(img/wall/grain-soft.png),radial-gradient(60% 70% at 14% 12%,#8fd2ff,transparent 75%),radial-gradient(55% 70% at 88% 80%,#0a3fd8,transparent 80%),linear-gradient(172deg,#55b1ff 12%,#1f7dff 48%,#0b4be6 86%);background-size:160px,auto,auto,auto}
 /* It rises into place as the page reaches its end */
@@ -281,22 +285,23 @@ footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
 /* Privacy, Terms, 404 */
 .doc{display:grid;grid-template-columns:220px minmax(0,680px);justify-content:center;gap:72px;padding-block:clamp(44px,6vw,84px) 96px}
 .doc aside nav{position:sticky;top:88px;display:grid;font-size:15px;max-height:calc(100vh - 108px);overflow-y:auto;align-content:start}.doc aside a{padding:6px 0;color:var(--ink2)}
-.doc h1{font-size:clamp(36px,4.8vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.036em}
+.doc h1{font-size:clamp(36px,4.8vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.024em}
 .doc .note{margin-top:12px}
 .brief{margin:34px 0 10px;border-radius:var(--r);background:var(--bg2);padding:6px 24px}
 .brief li{display:flex;gap:16px;align-items:flex-start;padding:17px 0}.brief li+li{border-top:1px solid var(--line)}
 .brief i{flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:var(--c)}
 .brief b{display:block;font-weight:600}.brief span{color:var(--ink2)}
 .doc section{padding-top:42px;scroll-margin-top:24px}
-.doc h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+.doc h2{font-size:23px;line-height:1.2;letter-spacing:-.018em}
 .doc section p,.doc section ul{margin-top:12px}
 .doc section ul{display:grid;gap:8px;list-style:disc;padding-left:22px}.doc section li::marker{color:var(--ink2)}
 .lost{min-height:calc(100vh - 56px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:40px var(--pad)}
-.lost h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05;font-weight:600;letter-spacing:-.04em}
+.lost h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05;font-weight:600;letter-spacing:-.028em}
 
-/* Safari shows the rounded font. Its letters are wider and already spaced for large sizes, so headings need less tightening there,
+/* Safari shows Apple's rounded font. Its letters are wider and already spaced for large sizes, so headings need less tightening there,
    and the large name shows a little more of the Q so that its tail stays visible. */
 @supports (font:-apple-system-body){
+  body{letter-spacing:-.015em}
   h2,.hero h1,.doc h1,.lost h1,.plan .price{letter-spacing:-.012em}
   .brand,.steps h3,.doc h2,summary{letter-spacing:-.008em}
   .mark{height:calc(var(--s)*.79)}.mark b{letter-spacing:-.015em;left:-.01em}
@@ -323,8 +328,12 @@ footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
   .doc{grid-template-columns:minmax(0,1fr)}.doc aside{display:none}
 }
 @media (max-width:600px){
-  /* The MacBook is a little wider than the screen here, so only the ends of its base run off the sides */
-  .demo{width:100%;overflow-x:clip}.demo .dev{--w:max(100%,min(116vw,500px));width:var(--w);margin-left:calc((100% - var(--w))/2)}
+  /* No MacBook around the hero on phones: its screen becomes a panel as wide as the text, with room for larger keys and a larger alert */
+  .demo{width:calc(100% - 2*var(--pad))}.demo .dev>img{display:none}
+  .demo .stage{position:relative;z-index:0;inset:auto;height:clamp(372px,104vw,440px);border-radius:var(--r);--a:min(.286cqw,1.08px);--k:min(16cqw,60px);--b:18px;--bar:30px;--top:calc(var(--bar) + 10px);--bottom:calc(var(--k) + var(--b) + 18px)}
+  .stage .win{width:calc(100% - 32px);margin-left:calc((100% - 32px)/-2)}.stage .win h4{padding-top:calc(18*var(--a))}.stage .win p{padding-top:calc(10*var(--a));font-size:calc(15*var(--a));line-height:1.5}
+  .demo .menubar{gap:14px;padding:0 16px;font-size:12px}.menubar .glyph{width:11px;height:15px}
+  .try{justify-content:flex-start;padding-inline:16px}.try .say{flex:1;min-width:0;margin-left:6px;font-size:15px;line-height:1.3;text-wrap:balance}
   .panel>img{width:112%;margin-left:0;left:6%;top:15%}
   .kb kbd{font-size:16px}
 }

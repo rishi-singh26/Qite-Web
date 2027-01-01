@@ -11,7 +11,7 @@ The website is plain HTML, CSS and JavaScript, with no build step. The HTML file
 - `404.html`: the "Page not found" page. Its paths start with `/` on purpose, because it can be shown at any depth
 - `style.css`: the stylesheet for all pages
 - `site.js`: everything interactive on the home page
-- `fonts/`: Inter, self-hosted. Keep its license file with it
+- `fonts/`: Open Runde (page text outside Safari) and Inter, self-hosted. Keep both license files
 - `img/`: pictures and wallpapers
 - `sitemap.xml`, `robots.txt`: the pages for search engines, and the line that points to them. Add any new page to the sitemap
 - `appcast.xml`: the Sparkle update feed
