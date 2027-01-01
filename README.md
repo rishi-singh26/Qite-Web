@@ -4,15 +4,16 @@ The website for [Qite](https://qite.rishisingh.in), a macOS menu-bar app that as
 
 ## Files
 
-The website is plain HTML, CSS and JavaScript, with no build step. The HTML files are the source. The header and footer are repeated in all four pages, so change them in all four.
+The website is plain HTML, CSS and JavaScript, with no build step. The HTML files are the source. A page's address comes from where its file is, so the pages stay in the root. The header and footer are repeated in all four pages, so change them in all four.
 
 - `index.html`: the home page
 - `privacy-policy.html`, `terms-of-service.html`: the Privacy Policy and Terms of Service. The app links to both by these exact names, so keep them
 - `404.html`: the "Page not found" page. Its paths start with `/` on purpose, because it can be shown at any depth
-- `style.css`: the stylesheet for all pages
-- `site.js`: everything interactive on the home page
-- `fonts/`: Open Runde (page text outside Safari) and Inter, self-hosted. Keep both license files
-- `img/`: pictures and wallpapers
+- `assets/`: everything the pages load
+  - `css/style.css`: the stylesheet for all pages
+  - `js/site.js`: everything interactive on the home page
+  - `fonts/`: Open Runde (page text outside Safari) and Inter, self-hosted. Keep both license files
+  - `img/`: `icons/` for the app icon in each color, `mac/` for the MacBook frames, `screens/` for the app's windows, `wall/` for the wallpapers, and `share.png` for link previews
 - `sitemap.xml`, `robots.txt`: the pages for search engines, and the line that points to them. Add any new page to the sitemap
 - `appcast.xml`: the Sparkle update feed
 - `CNAME`: the custom domain for GitHub Pages

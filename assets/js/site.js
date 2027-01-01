@@ -258,7 +258,7 @@
       old.animate({ opacity: [1, 0] }, { duration: 380, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => old.remove();
       icon.animate({ opacity: [.3, 1], transform: ['scale(.94)', 'none'] }, { duration: 260, easing: 'ease-out' });
     }
-    icon.src = `img/icon-${c}.webp`;
+    icon.src = `assets/img/icons/icon-${c}.webp`;
     wall.setAttribute('class', `wall w-${c}`);
   });
 })();
