@@ -1,0 +1,370 @@
+/* Qite website. One stylesheet for every page. */
+@font-face{font-family:"Inter Qite";src:url("fonts/inter-latin-opsz-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("fonts/open-runde-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#0a6cff;--blue-press:#0059e0;--red:#f5372c;--amber:#ffb52e;--green:#2c9a5e;
+  --bg:#fff;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--link:#0060df;--band:#0b0b0e;--cap:#1c1c20;
+  --nav:rgba(255,255,255,.78);--win:#fff;--win-bar:#f2f2f4;--shadow:0 24px 60px rgba(0,20,60,.28),0 0 0 .5px rgba(0,0,0,.14);
+  --r:14px;--pad:clamp(20px,5vw,48px);--ease:cubic-bezier(.22,.8,.25,1);
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#000;--bg2:#111113;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#3a3a3d;--link:#5aa5ff;--band:#1a1a1d;--cap:#29292e;--nav:rgba(18,18,20,.78);color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#000;--bg2:#111113;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#3a3a3d;--link:#5aa5ff;--band:#1a1a1d;--cap:#29292e;--nav:rgba(18,18,20,.78);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+/* The page uses a rounded font. Safari has Apple's own, as ui-rounded. Other browsers cannot reach it, so they load Open Runde, a rounded Inter.
+   A browser that has ui-rounded does not download Open Runde. Apple does not license its font for hosting, so never add it to fonts/.
+   The Mac mockups keep the regular system font, as macOS does, with Inter where there is none. */
+:root{--sys:-apple-system,BlinkMacSystemFont,"Inter Qite","Helvetica Neue",Arial,sans-serif;--round:ui-rounded,"SF Pro Rounded","Open Runde",var(--sys)}
+.stage,.desk,.glass{font-family:var(--sys);letter-spacing:-.015em}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:17px/1.5 var(--round);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.024em;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(72px,9.5vw,128px)}
+.gray{background:var(--bg2)}
+.center{text-align:center}
+.lede{color:var(--ink2);font-size:clamp(18px,1.7vw,21px);line-height:1.45;text-wrap:balance}
+.note{color:var(--ink2);font-size:14px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--bg);padding:10px 16px;border-radius:10px}.skip:focus{left:12px}
+.icon{border-radius:22.5%}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:100;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(128,128,136,.2)}
+.nav .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.018em}.brand:hover{text-decoration:none}
+.nav nav{display:flex;gap:30px;font-size:14px}.nav nav a{color:var(--ink);opacity:.8;padding-block:12px}.nav nav a:hover{opacity:1;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--blue-press);text-decoration:none}.btn:active{transform:scale(.97)}
+.btn.sub{background:rgba(120,120,130,.16);color:var(--ink)}.btn.sub:hover{background:rgba(120,120,130,.26)}
+.btn.small{position:relative;min-height:36px;padding:0 18px;font-size:14px}.btn.small::after{content:"";position:absolute;inset:-4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+.end-nav{display:flex;align-items:center;gap:6px}
+.more{display:none;border:0!important;position:relative}.more summary{width:44px;height:44px;padding:0;justify-content:center}.more summary::after{display:none}.more svg{width:22px;height:22px}
+.more nav{position:absolute;right:0;top:50px;display:grid;gap:0;width:210px;padding:6px;border-radius:12px;background:var(--card);box-shadow:0 16px 44px rgba(0,0,0,.2),0 0 0 1px rgba(128,128,136,.25)}.more[open] nav{transform-origin:100% 0;animation:drop .2s var(--ease)}@keyframes drop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.more nav a{padding:12px 14px;font-size:16px;border-radius:7px}.more nav a:hover{background:var(--bg2)}
+
+/* Wallpapers. The picture holds the waves, their light and their shade. The noise sits on top at its real size,
+   so it stays crisp at any scale: dark specks that gather in the shade, and fine film grain. */
+.wall{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--c) var(--pic,none) center/cover}
+.w-mix{--c:#1c74fb;--pic:url(img/wall/mix.webp)}.w-blue{--c:#2b8fff;--pic:url(img/wall/blue.webp)}.w-green{--c:#52c78a;--pic:url(img/wall/green.webp)}
+.w-red{--c:#fb6152;--pic:url(img/wall/red.webp)}.w-amber{--c:#ffbf42;--pic:url(img/wall/amber.webp)}.w-pink{--c:#f77fb8;--pic:url(img/wall/pink.webp)}
+.wall::after,.wall i,.end::after,.hue i,.hue::after,.plan::after{content:"";position:absolute;inset:0;pointer-events:none}
+.wall i{background:url(img/wall/specks.png) 0 0/160px;-webkit-mask:url(img/wall/shade.webp) center/cover;mask:url(img/wall/shade.webp) center/cover;opacity:.34;mix-blend-mode:soft-light}
+/* The grain is a mostly transparent picture. Do not blend it (mix-blend-mode): blending makes the browser redraw these areas while scrolling */
+.wall::after,.end::after,.hue::after,.plan::after{background:url(img/wall/grain-soft.png) 0 0/160px}
+
+/* Mac window, alert and keys */
+/* Window corners and hairline border are measured from a TextEdit window on macOS 26: 17pt radius, half-point line */
+.win,.panel>img{--edge:0 0 0 .5px rgba(0,0,0,.24);border-radius:17px}
+@media (max-resolution:1.4dppx){.win,.panel>img{--edge:0 0 0 1px rgba(0,0,0,.14)}}
+.win{position:absolute;background:rgba(250,250,252,.86);-webkit-backdrop-filter:blur(64px) saturate(1.8);backdrop-filter:blur(64px) saturate(1.8);color:#1d1d1f;box-shadow:var(--edge),inset 0 0 0 1px rgba(255,255,255,.4),0 24px 60px rgba(0,20,60,.28);overflow:hidden;text-align:left}
+.win header{display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;background:rgba(255,255,255,.22);border-bottom:1px solid rgba(0,0,0,.1);font-size:12.5px;font-weight:600;color:#3f3f45}
+.win header i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win header i+i{background:#febc2e}.win header i+i+i{background:#28c840}
+.win header b{margin-left:8px;translate:0 .1em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win h4{margin:0;padding:22px 24px 0;font-size:20px;letter-spacing:-.02em}.win p{padding:12px 24px 0;font-size:15px;line-height:1.55}
+.alert{--a:1px;width:calc(250*var(--a));padding:calc(22*var(--a)) calc(16*var(--a)) calc(16*var(--a));border-radius:calc(22*var(--a));color:#1d1d1f;text-align:left;font-size:calc(14.5*var(--a));line-height:1.4;letter-spacing:-.01em}
+/* Frosted glass, as on macOS: what is behind shows through softly, with a bright edge along the top */
+.alert,.menu{background:rgba(250,250,252,.66);-webkit-backdrop-filter:blur(calc(22*var(--a))) saturate(1.7);backdrop-filter:blur(calc(22*var(--a))) saturate(1.7);
+  box-shadow:0 24px 60px rgba(0,10,40,.34),0 0 0 .5px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.34),inset 0 1px 0 rgba(255,255,255,.6)}
+.alert{background:rgba(250,250,252,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.alert,.menu,.win{background:rgba(250,250,252,.94)}}
+@media (prefers-reduced-transparency:reduce){.alert,.menu,.win{background:#fafafc}}
+.alert img{width:calc(50*var(--a));height:calc(50*var(--a));margin:0 0 calc(14*var(--a)) calc(6*var(--a))}
+.alert strong.t{display:block;margin:0 calc(6*var(--a)) calc(7*var(--a));font-weight:700}
+.alert p{margin:0 calc(6*var(--a)) calc(16*var(--a));padding:0;font-size:calc(14.5*var(--a));line-height:1.35}
+.alert div{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--a))}
+.alert div>*{display:flex;align-items:center;justify-content:center;min-height:calc(32*var(--a));border-radius:99px;background:rgba(0,0,0,.1);font-size:calc(14*var(--a));font-weight:500}
+.alert div>*:last-child{background:#2f7bf6;color:#fff}
+.alert button:hover{filter:brightness(.95)}
+.key{display:flex;align-items:flex-end;justify-content:flex-start;width:76px;height:76px;padding:11px 13px;border-radius:11px;background:linear-gradient(#fff,#f1f1f4);color:#1d1d1f;font-size:23px;font-weight:500;line-height:1;box-shadow:0 3px 0 #bfc0c9,0 8px 18px rgba(0,0,0,.18);transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .3s,color .3s}
+.key.down{transform:translateY(3px);box-shadow:0 0 0 #bfc0c9,0 4px 8px rgba(0,0,0,.24)}
+
+/* Hero */
+.hero{padding-top:clamp(36px,5vw,64px);text-align:center}
+.hero>.wrap>.icon{margin:0 auto 20px;width:80px;height:80px}
+.hero h1{font-size:clamp(44px,7.2vw,88px);line-height:1.02;font-weight:600;letter-spacing:-.03em}
+.hero .lede{max-width:31em;margin:20px auto 28px}
+.hero .note{margin-top:14px}
+.demo{width:min(1120px,100% - 32px,max(640px,(100svh - 130px)*1.67));margin:clamp(32px,4vw,52px) auto clamp(64px,8vw,104px)}
+/* Everything on the hero screen is sized from the width of that screen (cqw), so it keeps its proportions at every window size.
+   --a scales the menu bar, window and alert, --k is the size of a key, and --b is the gap below the keys. */
+.stage{container-type:inline-size;text-align:left;--a:min(.195cqw,.564px + .0465cqw,1px);--k:max(min(10cqw,38px),min(7.2cqw,68px));--b:clamp(10px,2.7cqw,26px);--bar:3.56cqw;--top:calc(var(--bar) + 3.2cqw);--bottom:calc(var(--k) + var(--b) + clamp(10px,3.4cqw,34px))}
+.stage .alert{--a:inherit}
+/* Same proportions as macOS on a MacBook: the bar is as tall as the Dynamic Island needs, and its text lines up with it */
+.menubar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:max(8px,1.55cqw);height:var(--bar);padding:0 max(10px,1.9cqw);color:#fff;font-size:max(7.5px,1.12cqw);font-weight:500;line-height:1;text-shadow:0 0 4px rgba(0,50,140,.35)}
+.menubar b{font-weight:700}.menubar .glyph{margin-left:auto;width:max(7px,1.02cqw);height:max(9.5px,1.4cqw)}
+.stage .win{-webkit-backdrop-filter:blur(calc(64*var(--a))) saturate(1.8);backdrop-filter:blur(calc(64*var(--a))) saturate(1.8);border-radius:calc(17*var(--a));left:50%;top:var(--top);bottom:var(--bottom);width:min(720px,86%);margin-left:calc(min(720px,86%)/-2);transition:transform .45s var(--ease),opacity .35s}
+.stage .win header{height:calc(36*var(--a));padding:0 calc(13*var(--a));gap:calc(7*var(--a));font-size:calc(12.5*var(--a))}.stage .win header i{width:calc(11*var(--a));height:calc(11*var(--a))}
+.stage .win h4{padding:calc(22*var(--a)) calc(24*var(--a)) 0;font-size:calc(20*var(--a))}
+.stage .win p{max-width:38em;padding:calc(12*var(--a)) calc(24*var(--a)) 0;font-size:calc(17*var(--a))}
+.stage .alert{position:absolute;inset:var(--top) 0 var(--bottom);height:fit-content;margin:auto;transition:transform .34s var(--ease),opacity .22s ease-out,visibility .22s}
+.stage .alert button{position:relative}.stage .alert button::after{content:"";position:absolute;inset:-7px 0}
+.demo[data-state=idle] .alert,.demo[data-state=quit] .alert{opacity:0;visibility:hidden;transform:scale(.94)}
+.demo[data-state=quit] .win{opacity:0;transform:scale(.95)}
+.try{position:absolute;inset:auto 0 var(--b);display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.1cqw,11px)}
+.try .key{width:var(--k);height:var(--k);padding:calc(var(--k)*.15) calc(var(--k)*.17);border-radius:calc(var(--k)*.15);font-size:calc(var(--k)*.31)}
+.try .say{min-width:14.5em;margin-left:8px;color:#fff;font-size:clamp(13px,1.75cqw,16px);font-weight:500;text-align:left;text-shadow:0 1px 10px rgba(0,30,110,.5)}
+/* A small cursor and a line of text under each mockup that can be clicked */
+.hint{display:none;align-items:center;justify-content:center;gap:10px;margin-top:20px;color:var(--ink2);font-size:15px;font-weight:500;line-height:26px}.js .hint{display:flex}
+.hint svg{flex:none;width:15px;height:17px;fill:currentColor;animation:nudge 2.6s ease-in-out infinite paused}.hint.seen svg{animation-play-state:running}
+.hint kbd{display:inline-grid;place-items:center;width:24px;height:24px;margin-inline:2px;border-radius:7px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1}
+.dot-sw{display:inline-block;width:26px;height:16px;margin-inline:2px;border-radius:99px;vertical-align:-3px;background:radial-gradient(circle at 17.5px 8px,#fff 5.5px,transparent 6px) #2f7bf6}
+.hint .touch,.demo[data-state=ask] .idle,.demo:not([data-state=ask]) .asked{display:none}
+@media (hover:none){.hint .mouse{display:none}.hint .touch{display:inline}}
+@keyframes nudge{0%,55%,100%{transform:none}70%{transform:translate(-4px,-6px)}82%{transform:translate(-1px,-2px)}92%{transform:translate(-3px,-5px)}}
+
+/* Story: the wrong key */
+.story{position:relative;height:340vh;background:var(--amber);color:#1d1d1f}
+/* The red and blue are deep enough for white body text: keep at least 4.5:1 if you change them */
+.story.flat{background:#0f63ea;color:#fff}
+/* The backdrop stays in place while the section scrolls: one gradient for each step, with film grain over them */
+.back{position:absolute;inset:0}
+.hue{--glow:80% 7%;position:sticky;top:0;height:100vh;height:100svh;min-height:560px;isolation:isolate;overflow:hidden}
+/* Each color fades in over the one before it, which stays underneath, so the blend never dips */
+.hue i{opacity:0;will-change:opacity}
+.hue i:nth-child(1){background:radial-gradient(75% 85% at var(--glow),#ffdf86,transparent 72%),radial-gradient(70% 75% at 100% 105%,#f4761a,transparent 74%),radial-gradient(60% 60% at 0 100%,#ff9c2a,transparent 75%),linear-gradient(160deg,#ffc650,#ffa62c)}
+.hue i:nth-child(2){background:radial-gradient(70% 80% at var(--glow),#f0694a,transparent 72%),radial-gradient(75% 75% at 100% 108%,#960c34,transparent 74%),radial-gradient(60% 60% at 0 100%,#b31531,transparent 75%),linear-gradient(160deg,#d42c28,#c51e2d)}
+.hue i:nth-child(3){background:radial-gradient(70% 80% at var(--glow),#3a95ee,transparent 72%),radial-gradient(75% 75% at 100% 108%,#092a9e,transparent 74%),radial-gradient(60% 60% at 0 100%,#0a3abc,transparent 75%),linear-gradient(160deg,#0f63ea,#0a4fd8)}
+.hue i:nth-child(1),.story.flat .hue i:nth-child(3){opacity:1}
+.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;max-width:1160px;margin:0 auto;padding:72px var(--pad) 32px}
+.lines{position:relative;display:grid}
+/* site.js moves the text, windows and colors with the scroll position. These are the values before it runs */
+.lines li{grid-area:1/1;opacity:0;will-change:transform,opacity;color:#fff}.story:not(.flat) .lines li:first-child{color:#1d1d1f}
+.lines h2{font-size:clamp(36px,4.9vw,64px)}
+.lines p{margin-top:18px;max-width:22em;font-size:clamp(17px,1.55vw,20px);line-height:1.5;text-wrap:balance}
+.story.flat .lines li,.story.flat .desk .win,.story.flat .desk .alert{opacity:1}
+.keys{position:relative;width:max-content;margin-top:44px;display:grid;grid-template-columns:repeat(3,76px);gap:11px}
+.keys .cmd{grid-column:1/3;width:122px;margin-left:22px}
+.keys .off{opacity:.45}
+.keys .down{background:#1d1d1f;color:#fff;box-shadow:none}
+.desk{position:relative;height:min(560px,64vh)}
+.gone{position:absolute;width:74%;height:60%;border:1.5px dashed rgba(255,255,255,.55);border-radius:11px;opacity:0;will-change:opacity}
+.gone:nth-last-child(2){left:22%;top:2%;clip-path:polygon(0 0,100% 0,100% 100%,85.2% 100%,85.2% 23%,0 23%)}.gone:last-child{left:11%;top:16%}
+/* These windows move with the scroll, so their frost is painted, not a live backdrop-filter: a soft tint of the section color.
+   Live blur here makes Safari drop frames. The tint turns from amber to blue while the windows are hidden */
+.desk .win,.desk .alert{--t1:#fff8e8;--t2:#ffecca;-webkit-backdrop-filter:none;backdrop-filter:none}.late .desk .win,.late .desk .alert,.flat .desk .win,.flat .desk .alert{--t1:#eef5ff;--t2:#cfe0fb}
+.desk .win{width:74%;height:60%;background:radial-gradient(70% 60% at 62% 46%,rgba(255,255,255,.75),transparent 75%),linear-gradient(165deg,var(--t1),var(--t2));will-change:transform,opacity}
+.desk .alert{background:linear-gradient(165deg,#fdfdfe 30%,var(--t1))}
+.desk .win:nth-child(1){left:22%;top:2%}.desk .win:nth-child(2){left:11%;top:16%}.desk .win:nth-child(3){left:0;top:30%}
+.desk .alert{position:absolute;left:34%;top:30%;opacity:0;will-change:transform,opacity}
+
+/* Feature carousel: each slide is an open MacBook that fades into the page at the bottom, with the next one in view beside it.
+   .glass is the screen; its corners share a center with the frame's inner corners. As in the hero, --a scales everything on it with its width. */
+.feat{--w:min(900px,100vw - 28px,max(560px,(100svh - 250px)*1.457))}
+.rail{display:flex;gap:clamp(14px,6vw,92px);margin-top:clamp(28px,4vw,52px);padding-inline:calc((100% - var(--w))/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--w);min-width:0;scroll-snap-align:center}
+.show{position:relative}
+.show>img{width:100%}.show::after{content:"";position:absolute;inset:88% -1px -1px;background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent) 18%,var(--bg) 96%);pointer-events:none}
+.slide .hint{margin-top:12px}
+.slide figcaption{max-width:34em;margin:20px auto 0;padding-inline:8px;color:var(--ink2);text-align:center;text-wrap:balance}
+.slide figcaption b{color:var(--ink);font-weight:600}
+.glass{position:absolute;inset:2.55% 4.8% 12.3%;border-radius:1.97%/3.05%;overflow:hidden;container-type:inline-size;--a:min(.18cqw,.243px + .0994cqw)}
+.isle{position:absolute;left:50%;top:.8%;width:3.4%;height:3%;margin-left:-1.7%;border-radius:99px;background:#000}
+.panel{position:relative;isolation:isolate;height:100%;overflow:hidden}
+.panel>img{position:absolute;left:50%;top:12%;width:64%;margin-left:-32%;border-radius:calc(14*var(--a));box-shadow:var(--edge);filter:drop-shadow(0 20px 34px rgba(0,20,50,.32))}
+.ctl{display:flex;align-items:center;justify-content:space-between;max-width:var(--w);margin:20px auto 0;padding-inline:4px}
+.dots{display:flex;padding-inline:12px;border-radius:99px;background:var(--bg2)}
+.dots button{display:grid;place-items:center;height:44px;padding:0 6px}
+.dots button::before{content:"";width:8px;height:8px;border-radius:9px;background:var(--ink2);opacity:.55;transition:width .4s var(--ease),background .4s,opacity .4s}
+.dots button[aria-current=true]::before{width:30px;background:var(--ink);opacity:1}
+.arrows{display:flex;gap:10px}
+.arrows button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg2);transition:background .2s,opacity .2s}
+.arrows button:hover{background:var(--line)}.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:18px;height:18px}
+.menu{position:absolute;inset:0;margin:auto;height:fit-content;width:calc(350*var(--a));padding:calc(12*var(--a)) calc(16*var(--a));border-radius:calc(15*var(--a));color:#1d1d1f;font-size:calc(15*var(--a));font-weight:500}
+.menu li{display:flex;align-items:center;gap:calc(12*var(--a));min-height:calc(38*var(--a))}
+.menu li+.rule{margin-top:calc(6*var(--a));padding-top:calc(6*var(--a));border-top:1px solid rgba(0,0,0,.12)}
+.menu .h{font-weight:700}.menu .s{color:rgba(0,0,0,.62);font-weight:600;min-height:calc(28*var(--a));font-size:calc(14*var(--a))}
+.menu svg{flex:none;width:calc(30*var(--a));height:calc(30*var(--a));padding:calc(6*var(--a));border-radius:50%;background:rgba(0,0,0,.09)}
+.menu .sel svg{background:#2f7bf6;color:#fff}
+.menu span:last-child{margin-left:auto;color:rgba(0,0,0,.62)}
+.sw{position:relative;margin-left:auto;width:calc(48*var(--a));height:calc(28*var(--a));border-radius:99px;background:#c4c4ca;transition:background .25s}
+.sw::before{content:"";position:absolute;inset:-9px}
+.sw::after{content:"";position:absolute;left:calc(3*var(--a));top:calc(3*var(--a));width:calc(26*var(--a));height:calc(22*var(--a));border-radius:99px;background:#fff;box-shadow:0 1px calc(3*var(--a)) rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.sw[aria-checked=true]{background:#2f7bf6}.sw[aria-checked=true]::after{transform:translateX(calc(16*var(--a)))}
+.panel .alert{--a:inherit;position:absolute;left:50%;top:14%;margin-left:calc(-125*var(--a))}
+.pick{position:absolute;inset:auto 0 7%;display:flex;justify-content:center;gap:calc(14*var(--a));width:max-content;margin-inline:auto;padding:calc(11*var(--a));border-radius:var(--r);background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(calc(16*var(--a))) saturate(1.5);backdrop-filter:blur(calc(16*var(--a))) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.pick button{border-radius:calc(11*var(--a));transition:transform .25s var(--ease)}.pick img{width:calc(46*var(--a));height:calc(46*var(--a))}
+.pick button[aria-pressed=true]{outline:2.5px solid #fff;outline-offset:calc(2*var(--a))}
+
+/* Setup */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,76px)}
+.steps::before,.steps .line{content:"";position:absolute;left:0;right:31%;top:23px;height:2px;border-radius:2px;background:var(--line)}
+.steps .line{background:linear-gradient(90deg,var(--blue),var(--red) 50%,var(--amber));transform-origin:0 0;will-change:transform}
+.steps li>b{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:4px solid var(--bg2);background:var(--c);color:#fff;font-size:17px;font-weight:600}
+.steps li:last-child>b{color:#1d1d1f}
+.steps h3{margin-top:20px;font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.018em}
+.steps p{margin-top:8px;color:var(--ink2)}
+
+/* Privacy keyboard. .band is the background. As the page scrolls, site.js scales it from a smaller panel to the full width and height.
+   It ends slightly larger than .dark, which cuts off its round corners. .hold and .drop cut the keyboard off at the band's lower edge
+   without moving it. --tall is the height gained at the top and the bottom. */
+.dark{--tall:clamp(48px,7.5vw,108px);position:relative;margin-block:calc(var(--tall)*-.5) calc(var(--tall)*-.2);overflow:hidden;color:#f5f5f7}
+.grow,.band{position:absolute;inset:0;will-change:transform}.grow{transform-origin:50% 0}
+.band{border-radius:var(--r);background:var(--band);transform:scale(1.06);transform-origin:50% 100%}
+.hold{position:relative;overflow:hidden;will-change:transform}.drop{padding-top:calc(var(--tall) + clamp(40px,4.5vw,64px));will-change:transform}
+.dark .wrap{padding-inline:max(var(--pad),34px)}
+.dark h2 span{display:block;color:#8e8e94}
+.dark ul{margin:26px 0 12px;color:#c9c9ce;font-size:17px;line-height:1.5;display:grid;gap:9px}
+.dark li{position:relative;padding-left:28px}.dark li::before{content:"";position:absolute;left:4px;top:.28em;width:6px;height:12px;border:solid #5aa5ff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.dark a{display:inline-flex;align-items:center;min-height:44px;color:#5aa5ff}
+.kb{display:grid;gap:10px;margin:clamp(32px,4vw,52px) 0 -14px;min-width:720px}
+.kb div{display:flex;gap:10px}.kb div:nth-child(2){padding-left:3%}.kb div:nth-child(3){padding-left:7%;padding-right:8%}
+.kb kbd{flex:1;height:clamp(58px,6.6vw,80px);display:flex;align-items:flex-end;padding:10px 13px;border-radius:10px;background:var(--cap);color:#8e8e94;font-family:inherit;font-size:16px;font-weight:500;line-height:1;box-shadow:0 3px 0 #050507;transition:transform .14s,box-shadow .14s,background .35s,color .35s}
+.kb.in .lit,:root:not(.js) .kb .lit{background:var(--blue);color:#fff;box-shadow:0 3px 0 #0342a6,0 0 32px rgba(10,108,255,.45);transition-duration:.6s;transition-delay:.5s}
+.kb .sp{flex:5}
+
+/* Three Macs and pricing */
+.macs{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.6vw,22px);margin:clamp(36px,5vw,64px) auto 0;max-width:1100px}
+.mac{flex:0 1 31%;min-width:0;text-align:center}.mac.big{flex-basis:38%;position:relative;z-index:1}
+.mac:first-child,.mac:last-child,.mac .scr>.icon{will-change:transform}
+/* The MacBook is a picture with a see-through screen; .scr sits behind it and shows through */
+.dev{position:relative;isolation:isolate}.dev>img{position:relative;width:100%;pointer-events:none}
+.scr{position:absolute;z-index:-1;inset:1.4% 8.1% 8.2%;border-radius:1.7%/2.6%;overflow:hidden}
+.mac .scr>.icon{position:absolute;left:50%;top:50%;width:21%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.mac p{margin-top:18px;font-size:15px;color:var(--ink2)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:940px;margin:clamp(48px,6vw,80px) auto 0;text-align:left}
+.plan{display:flex;flex-direction:column;padding:clamp(24px,3vw,36px);border-radius:var(--r);position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(75% var(--h,60%) at 92% 0,var(--lit),transparent 75%),radial-gradient(80% 60% at 100% 105%,var(--low),transparent 75%),linear-gradient(160deg,var(--from),var(--to));
+  --lit:#f8fafd;--low:#c6d3ee;--from:#edf0f7;--to:#e2e8f4}
+.plan::after{z-index:-1}.plan:not(.pro)::after{opacity:.75}
+.plan.pro{--lit:#5cb8ff;--low:#0a2fb0;--from:#1673fb;--to:#0d58ee;color:#fff}
+.plan h3{font-size:18px;font-weight:600}
+.plan .price{margin:6px 0 2px;font-size:clamp(44px,4.6vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.028em}
+.plan .note{color:color-mix(in srgb,var(--ink2) 78%,var(--ink))}.pro.plan .note{color:#e6f0ff}
+.plan ul{margin:20px 0 28px;display:grid;gap:11px}
+.plan li{position:relative;padding-left:30px}
+.plan li::before{content:"";position:absolute;left:4px;top:.32em;width:7px;height:13px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}.pro li::before{border-color:#fff}
+.plan .btn{margin-top:auto}.pro .btn{background:#fff;color:#0050d8}.pro .btn:hover{background:#e8f1ff}
+.after{max-width:46em;margin:28px auto 0;color:var(--ink2);text-wrap:balance}
+
+/* Questions */
+.faq{max-width:820px;margin:clamp(36px,5vw,60px) auto 0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 2px;font-size:18px;font-weight:600;letter-spacing:-.012em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+details[open]:not(.shut) summary::after{transform:translateY(4px) rotate(225deg)}
+details p{padding:0 40px 22px 2px;color:var(--ink2)}
+
+/* End */
+.end{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding-block:clamp(88px,12vw,160px)}
+.end{background:radial-gradient(90% 70% at 12% 0,#6cc0ff,transparent 70%),radial-gradient(80% 60% at 82% 78%,#0a3fd8,transparent 75%),linear-gradient(168deg,#2f97ff,#1260f8 70%);padding-bottom:clamp(250px,30vw,380px)!important}.end .wall{z-index:-1;isolation:auto;top:auto;height:clamp(230px,28vw,350px);background:url(img/wall/waves.webp) center/max(100%,760px) 100%}
+.end .wall::after{content:none}.end .wall i{-webkit-mask:url(img/wall/waves-shade.webp) center/max(100%,760px) 100%;mask:url(img/wall/waves-shade.webp) center/max(100%,760px) 100%}
+/* In the closing section the grain runs across the whole band, behind the text */
+.end::after{z-index:-1}
+.end h2{font-size:clamp(36px,5.6vw,68px)}.end .icon{margin:0 auto 24px;width:76px;height:76px}.end p{margin-top:14px;font-size:clamp(18px,1.7vw,21px)}
+.end .acts{margin-top:28px}.end .btn{background:#fff;color:#0050d8}.end .btn:hover{background:#e8f1ff}.end .btn.sub{background:rgba(0,25,90,.42);color:#fff}.end .btn.sub:hover{background:rgba(0,25,90,.6)}
+footer{padding:28px 0 0;font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2)}
+footer p{flex-basis:100%}footer p a{color:inherit;text-decoration:underline}
+/* The big name that ends every page: gradient and grain inside the letters, cut off by the bottom edge */
+.mark{--s:min(max(39vw,min(47vw,300px)),680px);height:calc(var(--s)*.74);margin-top:clamp(36px,5vw,72px);overflow:hidden;overflow:clip;text-align:center;user-select:none;-webkit-user-select:none;pointer-events:none}
+.mark b{position:relative;left:-.026em;isolation:isolate;display:inline-block;padding:0 .06em;font-size:var(--s);font-weight:700;line-height:1;letter-spacing:-.032em;margin-top:-.07em;white-space:nowrap}
+.mark b{color:transparent;-webkit-background-clip:text;background-clip:text}
+.mark b{will-change:transform,opacity;background-image:url(img/wall/grain-soft.png),radial-gradient(60% 70% at 14% 12%,#8fd2ff,transparent 75%),radial-gradient(55% 70% at 88% 80%,#0a3fd8,transparent 80%),linear-gradient(172deg,#55b1ff 12%,#1f7dff 48%,#0b4be6 86%);background-size:160px,auto,auto,auto}
+/* It rises into place as the page reaches its end */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.mark{view-timeline:--mark block}.mark b{animation:rise linear both;animation-timeline:--mark;animation-range:entry 0% entry 100%}}}
+@keyframes rise{from{transform:translateY(16%);opacity:.55}}
+
+/* Privacy, Terms, 404 */
+.doc{display:grid;grid-template-columns:220px minmax(0,680px);justify-content:center;gap:72px;padding-block:clamp(44px,6vw,84px) 96px}
+.doc aside nav{position:sticky;top:88px;display:grid;font-size:15px;max-height:calc(100vh - 108px);overflow-y:auto;align-content:start}.doc aside a{padding:6px 0;color:var(--ink2)}
+.doc h1{font-size:clamp(36px,4.8vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.024em}
+.doc .note{margin-top:12px}
+.brief{margin:34px 0 10px;border-radius:var(--r);background:var(--bg2);padding:6px 24px}
+.brief li{display:flex;gap:16px;align-items:flex-start;padding:17px 0}.brief li+li{border-top:1px solid var(--line)}
+.brief i{flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:var(--c)}
+.brief b{display:block;font-weight:600}.brief span{color:var(--ink2)}
+.doc section{padding-top:42px;scroll-margin-top:24px}
+.doc h2{font-size:23px;line-height:1.2;letter-spacing:-.018em}
+.doc section p,.doc section ul{margin-top:12px}
+.doc section ul{display:grid;gap:8px;list-style:disc;padding-left:22px}.doc section li::marker{color:var(--ink2)}
+.lost{min-height:calc(100vh - 56px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:40px var(--pad)}
+.lost h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05;font-weight:600;letter-spacing:-.028em}
+
+/* Safari shows Apple's rounded font. Its letters are wider and already spaced for large sizes, so headings need less tightening there,
+   and the large name shows a little more of the Q so that its tail stays visible. */
+@supports (font:-apple-system-body){
+  body{letter-spacing:-.015em}
+  h2,.hero h1,.doc h1,.lost h1,.plan .price{letter-spacing:-.012em}
+  .brand,.steps h3,.doc h2,summary{letter-spacing:-.008em}
+  .mark{height:calc(var(--s)*.79)}.mark b{letter-spacing:-.015em;left:-.01em}
+}
+
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Reveal on scroll: only when the script runs, and only for people who like motion */
+@media (prefers-reduced-motion:no-preference){
+  /* One animation moves and fades each block together. Its layer is prepared in advance (will-change), and site.js drops .rv when it ends */
+  .js .rv{opacity:0;will-change:opacity,transform}
+  .js .rv.in{animation:reveal .75s cubic-bezier(.25,.1,.25,1) var(--d,0s) both}
+}
+@media (max-width:820px){
+  .nav nav[aria-label=Main]{display:none}.more{display:block}.nav .wrap{padding-right:10px}
+  .hue{--glow:88% 66%}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px;padding-top:80px}
+  .keys{margin-top:22px;grid-template-columns:repeat(3,56px);gap:10px}.keys .key{width:56px;height:56px;padding:9px 10px;border-radius:9px;font-size:19px}.keys .cmd{width:92px;margin-left:16px}
+  .desk{height:100%;min-height:270px}.desk .alert{left:50%;margin-left:-125px;top:8%}
+  .steps{grid-template-columns:minmax(0,1fr);gap:34px}
+  .steps::before,.steps .line{left:23px;right:auto;top:10px;bottom:96px;width:2px;height:auto}
+  .steps .line{background:linear-gradient(var(--blue),var(--red) 50%,var(--amber))}
+  .steps li:not(.line){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px}.steps li>b{grid-row:1/3}.steps h3{margin-top:10px}
+  .plans{grid-template-columns:minmax(0,1fr)}.plan{--h:32%}
+  .doc{grid-template-columns:minmax(0,1fr)}.doc aside{display:none}
+}
+@media (max-width:600px){
+  /* No MacBook around the hero on phones: its screen becomes a panel as wide as the text, with room for larger keys and a larger alert */
+  .demo{width:calc(100% - 2*var(--pad))}.demo .dev>img{display:none}
+  .demo .stage{position:relative;z-index:0;inset:auto;height:clamp(372px,104vw,440px);border-radius:var(--r);--a:min(.286cqw,1.08px);--k:min(16cqw,60px);--b:18px;--bar:30px;--top:calc(var(--bar) + 10px);--bottom:calc(var(--k) + var(--b) + 18px)}
+  .stage .win{width:calc(100% - 32px);margin-left:calc((100% - 32px)/-2)}.stage .win h4{padding-top:calc(18*var(--a))}.stage .win p{padding-top:calc(10*var(--a));font-size:calc(15*var(--a));line-height:1.5}
+  .demo .menubar{gap:14px;padding:0 16px;font-size:12px}.menubar .glyph{width:11px;height:15px}
+  .try{justify-content:flex-start;padding-inline:16px}.try .say{flex:1;min-width:0;margin-left:6px;font-size:15px;line-height:1.3;text-wrap:balance}
+  .panel>img{width:112%;margin-left:0;left:6%;top:15%}
+  .kb kbd{font-size:16px}
+}
+/* Short windows, such as a phone held sideways: the story keeps its two columns and everything in it gets smaller, so that it fits */
+@media (max-height:559px) and (min-width:500px){
+  .hue{--glow:80% 7%}
+  .story:not(.flat) .hue,.story:not(.flat) .pin{min-height:0}
+  .story:not(.flat) .pin{--cap:clamp(34px,11vh,62px);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);gap:clamp(20px,4vw,40px);padding-block:68px 16px}
+  .story:not(.flat) .lines h2{font-size:min(8.4vh,4.9vw)}
+  .story:not(.flat) .lines p{margin-top:min(2.4vh,14px);font-size:clamp(14px,3.3vh,18px);line-height:1.4}
+  .story:not(.flat) .keys{margin-top:min(4vh,28px);grid-template-columns:repeat(3,var(--cap));gap:clamp(6px,1.8vh,10px)}
+  .story:not(.flat) .keys .key{width:var(--cap);height:var(--cap);padding:calc(var(--cap)*.15) calc(var(--cap)*.17);border-radius:calc(var(--cap)*.15);font-size:calc(var(--cap)*.33)}
+  .story:not(.flat) .keys .cmd{width:calc(var(--cap)*1.6);margin-left:calc(var(--cap)*.29)}
+  .story:not(.flat) .desk{height:100%;min-height:0}
+  .story:not(.flat) .desk .win header{height:min(36px,7.4vh);font-size:clamp(10px,2.6vh,12.5px)}
+  .story:not(.flat) .desk .win h4{padding:min(22px,4vh) min(24px,4.4vh) 0;font-size:clamp(13px,3.9vh,20px)}
+  .story:not(.flat) .desk .win p{padding:min(12px,2vh) min(24px,4.4vh) 0;font-size:clamp(11px,2.9vh,15px);line-height:1.45}
+  .story:not(.flat) .desk .alert{--a:min(1px,.185vh);left:auto;right:4%;top:auto;bottom:4%;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}
+/* Without the script, or with reduced motion, the story is read as a plain list */
+.story.flat{height:auto}.story.flat .hue{--glow:112% -18%}.story.flat .hue{height:100%}.story.flat .pin{position:relative;height:auto;padding-block:80px}
+.story.flat .lines{gap:34px}.story.flat .lines li{grid-area:auto;opacity:1;transform:none}.story.flat .lines h2{font-size:clamp(32px,4vw,52px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.sub{background-color:#2c2c30}:root:not([data-theme=light]) .end .btn.sub{background:rgba(0,25,90,.42)}}
+:root[data-theme=dark] .btn.sub{background-color:#2c2c30}:root[data-theme=dark] .end .btn.sub{background:rgba(0,25,90,.42)}
+
+/* On black, lift the MacBook's metal so its edge stays visible; the black bezel is unaffected */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dev>img{filter:brightness(1.35)}:root:not([data-theme=light]) .mac .dev>img{filter:brightness(1.9)}}
+:root[data-theme=dark] .dev>img{filter:brightness(1.35)}:root[data-theme=dark] .mac .dev>img{filter:brightness(1.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plan:not(.pro){--lit:#34383f;--low:#0c1626;--from:#1e1f23;--to:#16171b}}
+:root[data-theme=dark] .plan:not(.pro){--lit:#34383f;--low:#0c1626;--from:#1e1f23;--to:#16171b}
