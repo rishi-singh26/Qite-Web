@@ -13,6 +13,7 @@ The website is plain HTML, CSS and JavaScript, with no build step. The HTML file
 - `site.js`: everything interactive on the home page
 - `fonts/`: Inter, self-hosted. Keep its license file with it
 - `img/`: pictures and wallpapers
+- `sitemap.xml`, `robots.txt`: the pages for search engines, and the line that points to them. Add any new page to the sitemap
 - `appcast.xml`: the Sparkle update feed
 - `CNAME`: the custom domain for GitHub Pages
 - `.nojekyll`: serves the files as they are
